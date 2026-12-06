@@ -1,3 +1,0 @@
-event_id,lead_id,segment,status,attempt
-SYN-0001,SYN-LEAD-0001,,open,1
-SYN-0002,SYN-LEAD-0002,Enterprise,open,5
