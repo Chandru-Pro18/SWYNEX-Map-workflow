@@ -1,0 +1,27 @@
+digraph G {
+  graph [rankdir=TB, dpi=170, nodesep=0.35, ranksep=0.45, fontname="DejaVu Sans", labelloc=t, fontsize=16, label="Lead Routing Workflow Map (simulated project)\n ", pad=0.3];
+  node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#2f5fb3", margin="0.18,0.1"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#444444"];
+  in  [label="Input: practice-data.csv\n(24 records)"];
+  read [label="Read one row"];
+  v [shape=diamond, label="Row valid?", fillcolor="#fff6d8"];
+  c [shape=diamond, label="status = closed?", fillcolor="#fff6d8"];
+  a [shape=diamond, label="attempt = 3?", fillcolor="#fff6d8"];
+  s [shape=diamond, label="status?", fillcolor="#fff6d8"];
+  nr [label="NEEDS_REVIEW\nOwner: Operations Reviewer\n(0 records)", fillcolor="#fde8e8"];
+  cl [label="CLOSED\nOwner: No owner\n(9 records)", fillcolor="#eeeeee"];
+  es [label="ESCALATED\nOwner: Segment Team Lead\n(5 records)", fillcolor="#ffe9d6"];
+  as [label="ASSIGNED\nOwner: Segment Sales Team\n(5 records)", fillcolor="#e3f4e3"];
+  fu [label="FOLLOW_UP\nOwner: Segment Sales Team\n(5 records)", fillcolor="#e3f4e3"];
+  out [label="Output: routed-output.csv\n(+ route_state, owner, reason)"];
+  in -> read -> v;
+  v -> nr [label=" No"];
+  v -> c [label=" Yes"];
+  c -> cl [label=" Yes"];
+  c -> a [label=" No"];
+  a -> es [label=" Yes"];
+  a -> s [label=" No"];
+  s -> as [label=" open"];
+  s -> fu [label=" pending"];
+  {nr cl es as fu} -> out;
+}
