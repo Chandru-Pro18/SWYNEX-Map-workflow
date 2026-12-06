@@ -1,4 +1,3 @@
-
 Input file: input/practice-data.csv
 EVENT-0001,LEAD-0001,Small business,closed,1  ->  CLOSED,No owner,status is closed
 EVENT-0002,LEAD-0002,Enterprise,pending,1  ->  FOLLOW_UP,Enterprise Sales Team,status is pending and attempt below 3
