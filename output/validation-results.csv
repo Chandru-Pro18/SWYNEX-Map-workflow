@@ -1,0 +1,6 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,EVENT-0003 gives ASSIGNED to Enterprise Sales Team,ASSIGNED to Enterprise Sales Team,PASS,output/routed-output.csv row EVENT-0003; evidence/run-log.txt
+T02,Missing or empty input,SYN-0001 (empty segment) gives NEEDS_REVIEW to Operations Reviewer,NEEDS_REVIEW to Operations Reviewer (segment is missing),PASS,output/synthetic-output.csv row SYN-0001; evidence/run-log.txt
+T03,Constraint violation,SYN-0002 (attempt 5) gives NEEDS_REVIEW to Operations Reviewer,NEEDS_REVIEW to Operations Reviewer (attempt must be 1 to 3),PASS,output/synthetic-output.csv row SYN-0002; evidence/run-log.txt
+T04,Escalation rule,EVENT-0011 (pending with attempt 3) gives ESCALATED to SMB Team Lead,ESCALATED to SMB Team Lead,PASS,output/routed-output.csv row EVENT-0011; evidence/run-log.txt
+T05,Rule priority,EVENT-0015 (closed with attempt 3) gives CLOSED with No owner,CLOSED with No owner,PASS,output/routed-output.csv row EVENT-0015; evidence/run-log.txt
